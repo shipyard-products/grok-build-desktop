@@ -2,14 +2,14 @@ name: Weekly Static Audit
 
 'on':
   schedule:
-    - cron: "28 4 * * 1"
+    - cron: '28 4 * * 1'
   workflow_dispatch:
     inputs:
       report_week:
-        description: "Optional ISO week override (YYYY-Www)"
+        description: 'Optional ISO week override (YYYY-Www)'
         required: false
         type: string
-        default: ""
+        default: ''
   pull_request:
     paths:
       - .github/workflows/weekly-static-audit.yml
@@ -57,10 +57,10 @@ jobs:
       enable_flux_local: false
       enable_db_readonly: false
       fetch_days: 95
-      go_version: "1.26.4"
-      node_version: "22"
-      flutter_version: "3.50.1"
-      flutter_working_directory: "."
+      go_version: '1.26.4'
+      node_version: '22'
+      flutter_version: '3.50.1'
+      flutter_working_directory: '.'
       upsert_issue: false
       issue_label: tech-debt-audit
       report_week: ${{ inputs.report_week || '' }}
